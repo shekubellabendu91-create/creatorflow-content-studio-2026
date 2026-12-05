@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CreatorFlow turns one idea into a ready-to-use short-form content pack for TikTok, Instagram Reels, YouTube Shorts and Facebook Reels.">
+  <meta name="theme-color" content="#111827">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CreatorFlow Studio — Short-form Content Toolkit">
+  <meta property="og:description" content="Create a hook, script, caption, call to action and hashtags from one topic.">
+  <title>CreatorFlow Studio — Short-form Content Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="CreatorFlow home"><span class="logo" aria-hidden="true">✦</span> CreatorFlow</a>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#license">License</a><a class="nav-cta" href="#demo">Try demo</a></nav>
+  </header>
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow">SHORT-FORM CONTENT TOOLKIT</p>
+      <h1>One idea. A complete content pack.</h1>
+      <p class="sub">Create a hook, short-form script, caption, call to action and hashtags in seconds. Simple, browser-based and ready to try.</p>
+      <div class="hero-actions"><a class="primary" href="#demo">Try CreatorFlow</a><a class="secondary" href="#license">Commercial licensing</a></div>
+      <div class="trust"><span>✓ Runs in your browser</span><span>✓ No account required</span><span>✓ No API key required</span><span>✓ Mobile friendly</span></div>
+    </section>
+    <section id="demo" class="card demo-card">
+      <div class="section-heading"><div><p class="eyebrow small">INTERACTIVE DEMO</p><h2>Create a content pack</h2></div><span class="pill">Free to try</span></div>
+      <label for="topic">What is your content about?</label>
+      <textarea id="topic" rows="3" maxlength="200" placeholder="Example: study tips for busy students" aria-describedby="character-count"></textarea>
+      <p id="character-count" class="character-count" aria-live="polite">0/200 characters</p>
+      <div class="grid">
+        <div><label for="platform">Platform</label><select id="platform"><option value="tiktok">TikTok</option><option value="instagram">Instagram Reels</option><option value="youtube">YouTube Shorts</option><option value="facebook">Facebook Reels</option></select></div>
+        <div><label for="tone">Writing style</label><select id="tone"><option value="bold">Bold</option><option value="friendly">Friendly</option><option value="educational">Educational</option><option value="motivational">Motivational</option></select></div>
+      </div>
+      <button id="generate" type="button">Generate content pack</button><p id="error" class="error" aria-live="polite"></p>
+    </section>
+    <section id="results" class="results" aria-label="Generated content" hidden>
+      <div class="results-toolbar"><h2>Your content pack</h2><button id="regenerate" type="button" class="regenerate" hidden>Generate another version</button></div>
+      <div class="result-card"><div class="result-head"><h3>Hook</h3><button type="button" data-copy="hook">Copy</button></div><p id="hook"></p></div>
+      <div class="result-card"><div class="result-head"><h3>Script</h3><button type="button" data-copy="script">Copy</button></div><p id="script"></p></div>
+      <div class="result-card"><div class="result-head"><h3>Caption</h3><button type="button" data-copy="caption">Copy</button></div><p id="caption"></p></div>
+      <div class="result-card"><div class="result-head"><h3>Call to action</h3><button type="button" data-copy="cta">Copy</button></div><p id="cta"></p></div>
+      <div class="result-card"><div class="result-head"><h3>Hashtags</h3><button type="button" data-copy="hashtags">Copy</button></div><p id="hashtags"></p></div>
+    </section>
+    <section id="features" class="feature-section">
+      <div class="section-heading centered"><p class="eyebrow small">WHY CREATORFLOW</p><h2>Less time formatting. More time creating.</h2></div>
+      <div class="feature-grid">
+        <article><span class="feature-icon" aria-hidden="true">⚡</span><h3>Quick content planning</h3><p>Turn a single topic into several useful content elements without a complicated setup.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">◎</span><h3>Built for short-form</h3><p>Choose TikTok, Instagram Reels, YouTube Shorts or Facebook Reels and select a writing tone.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">▣</span><h3>Lightweight codebase</h3><p>Plain HTML, CSS and JavaScript make the current version easy to inspect and customize.</p></article>
+      </div>
+    </section>
+    <section id="license" class="license-card">
+      <div><p class="eyebrow small">COMMERCIAL LICENSING</p><h2>Make CreatorFlow your starting point.</h2><p>The current product can be used as a foundation for an internal tool, creator workflow or customized marketing product.</p><ul><li>Current CreatorFlow Studio source code at an agreed release</li><li>Proposed perpetual, worldwide, non-exclusive commercial/white-label rights</li><li>Deployment and customization notes</li><li>Support and delivery details recorded in the final agreement</li></ul></div>
+      <div class="price-box"><span>Proposed non-exclusive licence</span><strong>$5,000</strong><small>One-time asking price • negotiable</small><a class="primary" href="mailto:shekubellabendu91@gmail.com?subject=CreatorFlow%20Studio%20commercial%20license">Discuss licensing</a><a class="secondary" href="mailto:shekubellabendu91@gmail.com?subject=CreatorFlow%20Studio%20acquisition%20enquiry">Discuss complete acquisition</a></div>
+    </section>
+    <section class="buyer-note"><h2>Clear, straightforward handoff</h2><p>CreatorFlow uses template-based JavaScript, not an AI model or external AI API. It generates content in the browser and does not send topics or generated text to a server. It is a pre-revenue project; no paying customers or revenue are being claimed. The proposed $5,000 licence is non-exclusive and does not transfer ownership. Complete acquisition or exclusive rights are separate negotiations. Licensing enquiries: shekubellabendu91@gmail.com.</p></section>
+  </main>
+  <footer>CreatorFlow Studio · Browser-based demo · Commercial terms subject to written agreement</footer>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
