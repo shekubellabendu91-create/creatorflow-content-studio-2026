@@ -133,9 +133,43 @@
     const safeIndex = Number.isFinite(variantIndex) ? Math.abs(Math.trunc(variantIndex)) : 0;
     const template = templates[safeIndex % templates.length];
     const steps = template.steps(topic);
-    const script = `Hook: ${template.hook(topic)}\n\n1. ${steps[0]}\n2. ${steps[1]}\n3. ${steps[2]}\n\nFor ${platformName}, keep the delivery clear, natural, and easy to follow. Add relevant visuals or examples where they help.`;
-    const caption = `${template.caption(topic)} #${toneNames[selectedTone]}`;
-    const hashtags = [platformHashtags[platform] || '#content', '#creator', '#contentcreator', topicHashtag(topic), '#contenttips', '#creatortips'].join(' ');
+    const hook = template.hook(topic);
+    const sceneGuidance = [
+      `OPEN (0–5 sec): Say the hook directly to camera. Put the key phrase “${topic}” on screen and use a quick visual that makes viewers want to keep watching.`,
+      `POINT 1 (5–18 sec): ${steps[0]} Explain it in your own words, then show one simple everyday example. Add a close-up, screen recording, or relevant supporting shot.`,
+      `POINT 2 (18–32 sec): ${steps[1]} Demonstrate the action instead of only describing it. Use a short on-screen label to make the main lesson easy to remember.`,
+      `POINT 3 (32–46 sec): ${steps[2]} Give viewers one realistic next step they can try. Avoid promising guaranteed results or inventing statistics.`,
+      `CLOSE (46–55 sec): Summarize the main takeaway in one sentence, then deliver the call to action clearly.`
+    ];
+    const script = `VIDEO LENGTH: approximately 45–55 seconds
+FORMAT: ${platformName}
+DELIVERY: ${toneNames[selectedTone]} and conversational
+
+VOICEOVER SCRIPT
+[OPEN]
+${hook}
+
+[EXPLAIN]
+Let's make this practical. Start by understanding the situation and what you want to achieve with ${topic}. You do not need to do everything at once; focus on one useful improvement.
+
+[THREE PRACTICAL POINTS]
+1. ${steps[0]}
+2. ${steps[1]}
+3. ${steps[2]}
+
+[WRAP-UP]
+The key is to choose one step, put it into practice, and learn from the result. Keep it realistic and make the next improvement when you are ready.
+
+SCENE-BY-SCENE SHOOTING PLAN
+${sceneGuidance.map((line, index) => `${index + 1}. ${line}`).join('\\n')}
+
+EDITING NOTES
+Use clear subtitles, remove long pauses, change the visual every few seconds, keep background music lower than the voice, and finish with a readable end card.`;
+    const caption = `${template.caption(topic)}
+In this video: the key idea, three practical points, and one realistic next step. Save this post so you can come back to it, and share it with someone who may find it useful.
+
+#${toneNames[selectedTone]}`;
+    const hashtags = [platformHashtags[platform] || '#content', '#creator', '#contentcreator', topicHashtag(topic), '#contenttips', '#creatortips', '#socialmediatips', '#reelsideas', '#shortformvideo', '#contentstrategy'].join(' ');
 
     return {
       hook: template.hook(topic),
