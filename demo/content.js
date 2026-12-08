@@ -142,7 +142,7 @@
       `CLOSE (46–55 sec): Summarize the main takeaway in one sentence, then deliver the call to action clearly.`
     ];
     const script = `VIDEO LENGTH: approximately 45–55 seconds
-FORMAT: ${platformName}
+FORMAT: For ${platformName}
 DELIVERY: ${toneNames[selectedTone]} and conversational
 
 VOICEOVER SCRIPT
