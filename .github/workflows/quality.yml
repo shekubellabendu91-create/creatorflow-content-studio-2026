@@ -19,5 +19,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check browser JavaScript syntax
+        run: |
+          for file in demo/*.js; do
+            node --check "$file"
+          done
       - name: Run automated tests
         run: npm test
