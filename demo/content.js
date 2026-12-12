@@ -161,7 +161,7 @@ Let's make this practical. Start by understanding the situation and what you wan
 The key is to choose one step, put it into practice, and learn from the result. Keep it realistic and make the next improvement when you are ready.
 
 SCENE-BY-SCENE SHOOTING PLAN
-${sceneGuidance.map((line, index) => `${index + 1}. ${line}`).join('\\n')}
+${sceneGuidance.map((line, index) => `${index + 1}. ${line}`).join('\n')}
 
 EDITING NOTES
 Use clear subtitles, remove long pauses, change the visual every few seconds, keep background music lower than the voice, and finish with a readable end card.`;

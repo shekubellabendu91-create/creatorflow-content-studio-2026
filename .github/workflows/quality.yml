@@ -1,0 +1,28 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, acquisition-readiness-hardening]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check browser JavaScript syntax
+        run: |
+          for file in demo/*.js; do
+            node --check "$file"
+          done
+      - name: Run automated tests
+        run: npm test
