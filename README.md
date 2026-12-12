@@ -16,12 +16,13 @@ Supported formats: TikTok, Instagram Reels, YouTube Shorts and Facebook Reels.
 - Early-stage and pre-revenue; no paying customers or revenue are claimed.
 - The product has two modes: a deterministic JavaScript template generator and an optional AI generator hosted on a separate Cloudflare Worker using Cloudflare Workers AI.
 - The AI endpoint sends the brief (topic, platform, tone and optional brand/audience details) to the Worker. Visitors do not need an API key. Continued AI service after acquisition requires deployment under the buyer's own Cloudflare account; the seller's Cloudflare account, billing and usage quota are not transferred.
-- No user accounts, cloud content sync, or payment processing are included. Saved packs and brand details remain in the visitor's browser.
-- No enterprise-readiness or business-results claims are made.
+- The existing browser-local content library remains available. This acquisition-readiness branch adds optional Supabase email authentication and cloud content-pack storage. It is not deployed to the public demo until the draft pull request is reviewed, tested and merged.
+- The cloud database has owner-scoped Row Level Security. The Supabase publishable key is public by design; no secret/service-role key is included in browser code.
+- No payment processing, subscriptions, revenue or enterprise-readiness claims are made.
 - CreatorDesk is a separate browser-local prototype and is excluded unless expressly included in a signed agreement.
 
 ## Live demo
-The interactive browser demo is available at:
+The currently deployed interactive browser demo is available at:
 https://shekubellabendu91-create.github.io/creatorflow-content-studio-2026/demo/
 
 The public acquisition page is available at:
