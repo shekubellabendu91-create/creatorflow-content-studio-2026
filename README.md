@@ -16,8 +16,9 @@ Supported formats: TikTok, Instagram Reels, YouTube Shorts and Facebook Reels.
 - Early-stage and pre-revenue; no paying customers or revenue are claimed.
 - The product has two modes: a deterministic JavaScript template generator and an optional AI generator hosted on a separate Cloudflare Worker using Cloudflare Workers AI.
 - The AI endpoint sends the brief (topic, platform, tone and optional brand/audience details) to the Worker. Visitors do not need an API key. Continued AI service after acquisition requires deployment under the buyer's own Cloudflare account; the seller's Cloudflare account, billing and usage quota are not transferred.
-- The existing browser-local content library remains available. This acquisition-readiness branch adds optional Supabase email authentication and cloud content-pack storage. It is not deployed to the public demo until the draft pull request is reviewed, tested and merged.
-- The cloud database has owner-scoped Row Level Security. The Supabase publishable key is public by design; no secret/service-role key is included in browser code.
+- The browser-local content library remains available. The current public GitHub Pages deployment includes optional Supabase email authentication and owner-scoped cloud content-pack storage. Real-user signup, email confirmation, cloud save/load/delete and cross-account isolation still require end-to-end verification.
+- The cloud database is designed with owner-scoped Row Level Security. The Supabase publishable key is public by design; no secret/service-role key is included in browser code.
+- Automated Node tests and browser JavaScript syntax checks pass in GitHub Actions. The latest GitHub Pages deployment for the current main-branch commit also completed successfully. These checks do not replace end-to-end user acceptance or security testing.
 - No payment processing, subscriptions, revenue or enterprise-readiness claims are made.
 - CreatorDesk is a separate browser-local prototype and is excluded unless expressly included in a signed agreement.
 
