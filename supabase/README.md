@@ -1,41 +1,52 @@
 # CreatorFlow Studio cloud backend
 
-## Architecture decision
+## Architecture
 
-CreatorFlow's existing public demo remains a static HTML/CSS/JavaScript application on GitHub Pages. The cloud layer is designed as an optional service, not a replacement for the existing template generator or local content library.
+CreatorFlow remains a static HTML/CSS/JavaScript application on GitHub Pages. Cloud sync is optional; the existing browser-local content library remains available.
 
-- **Frontend:** existing GitHub Pages demo.
-- **Identity:** Supabase Auth (email/password initially).
+- **Frontend:** GitHub Pages.
+- **Identity:** Supabase Auth (email/password).
 - **Persistence:** Supabase Postgres table `public.content_packs`.
-- **Authorization:** Postgres Row Level Security; every saved pack is scoped to its authenticated owner.
-- **Public browser credential:** Supabase publishable key only.
-- **Secrets:** Supabase secret/service-role keys must never be placed in GitHub Pages, HTML, or browser JavaScript.
-- **Fallback:** if cloud configuration is absent or unavailable, the existing browser-local library remains the fallback.
+- **Authorization:** Row Level Security restricts each account to its own packs.
+- **Browser credential:** public Supabase publishable key only. Never put a secret/service-role key in browser code.
+- **Fallback:** local content library remains available; cloud saving is explicit.
 
-## Provisioning blocker
+## Provisioned project
 
-The connected Supabase organization currently has two active free projects and has reached its two-project free-plan limit. The existing projects are unrelated to CreatorFlow, so this repository deliberately does not attach CreatorFlow data to them. A dedicated project is preferred for clean ownership, access control, backups, and acquisition due diligence.
+- Project: `creatorflow-studio`
+- Region: `eu-west-2`
+- Project ref: `nptbypmabxjwsebejwqo`
+- API URL: `https://nptbypmabxjwsebejwqo.supabase.co`
+- Database migration: `create_creatorflow_core` and `align_creatorflow_cloud_adapter` applied.
+- Initial Supabase security, performance and health checks returned no warnings.
 
-Before connecting production, the owner must either free an existing free-project slot or approve a paid plan. Do not pause, delete, or upgrade another project without the owner's explicit decision.
+The project is on the existing free-plan allowance. Do not upgrade it without the owner's approval.
 
-## Provisioning checklist
+## Browser setup
 
-1. Create a dedicated Supabase project named `creatorflow-studio` in `eu-west-2`.
-2. Apply `supabase/migrations/202612120001_create_creatorflow_core.sql`.
-3. Confirm the project is healthy and run the Supabase security/performance/health issue checks.
-4. Enable email/password Auth and configure the site's allowed redirect URLs.
-5. Obtain the project URL and **publishable** key from Project Settings → API Keys.
-6. Put those two public values in `demo/supabase-config.js`. Never use a secret key here.
-7. Load the official Supabase JS v2 browser library before `demo/cloud-sync.js`.
-8. Add sign-in, sign-up, sign-out and explicit cloud-save/load controls to the UI.
-9. Test two separate accounts to prove that one account cannot read, edit or delete another account's content.
-10. Test sign-up confirmation, password reset, session expiry, offline fallback and mobile layout.
+The branch includes `demo/supabase-config.js` with the public project URL and publishable key. This key is intentionally public. RLS, not key secrecy, protects user data. No secret/service-role key is present.
 
-## Local configuration
+The demo loads the official Supabase JS v2 browser library, then the config, `cloud-sync.js`, and `cloud-library.js`. The cloud library offers sign-up, sign-in, sign-out, explicit save, list/load and delete controls. Local packs are not silently uploaded or migrated.
 
-Copy `demo/supabase-config.example.js` to `demo/supabase-config.js` only after provisioning. The actual config is intentionally not committed. The publishable key is designed for public clients; database security must come from RLS, not key secrecy.
+## Auth configuration still required
 
-## Cloud adapter contract
+Before real customer onboarding, configure Supabase Auth:
+1. Set the Site URL to the deployed CreatorFlow demo origin.
+2. Add the exact GitHub Pages demo URL and any approved preview URL to the allowed redirect URLs.
+3. Confirm the email confirmation flow and test account creation from the deployed domain.
+4. Consider password reset and support flows before public launch.
+
+## Validation still required
+
+- Test sign-up, email confirmation, sign-in, sign-out and session persistence in a real browser.
+- Use two separate test accounts to verify that neither can read, edit or delete the other's rows.
+- Verify anonymous requests cannot access content packs.
+- Test cloud save/list/load/delete and the local-only fallback on desktop and mobile.
+- Check browser console/network errors and re-run GitHub Actions before merging the draft PR.
+
+The initial Supabase issue checks were clean, but this is not a substitute for end-to-end RLS tests.
+
+## Adapter API
 
 `demo/cloud-sync.js` exposes `window.CreatorFlowCloud`:
 - `isConfigured()`
@@ -47,8 +58,6 @@ Copy `demo/supabase-config.example.js` to `demo/supabase-config.js` only after p
 - `listPacks()`
 - `deletePack(id)`
 
-The adapter is not loaded by the live demo yet. It must be integrated only after a dedicated project is provisioned and account-isolation tests pass.
+## Not included yet
 
-## Current limitations
-
-This is the backend foundation, not a claim that cloud sync, subscriptions, payment processing, or production authentication are already live. Billing, webhook reconciliation, subscription entitlements, rate limiting, abuse controls, audit logs, backup/restore drills and operational monitoring are separate stages.
+Billing, webhook reconciliation, subscription entitlements, rate limiting, abuse controls, audit logs, backup/restore drills, operational monitoring and customer support workflows are separate stages. Do not represent these as implemented.
