@@ -1,1 +1,1 @@
-demo/supabase-config.js
+# Supabase publishable browser config is public; never commit secret/service-role keys.
