@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shekubellabendu91-create.github.io/creatorflow-content-studio-2026/sitemap.xml
