@@ -30,7 +30,7 @@ https://shekubellabendu91-create.github.io/creatorflow-content-studio-2026/
 ## Potential strategic fit
 Social media management platforms, creator-economy software companies, marketing agencies, social publishing tools and software studios seeking a lightweight starting point for customization.
 
-Qualified parties can request a product walkthrough and controlled technical due diligence. The source repository remains private and is not available through a public link.
+Qualified parties can request a product walkthrough and controlled technical due diligence. The GitHub repository is currently public, so its source files are visible to visitors. If confidential source access is required for a transaction, the seller must first review repository visibility and transaction terms; do not describe the repository as private while it is public.
 
 ## Contact
 **Sheku Bendu**  
