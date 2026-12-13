@@ -55,6 +55,9 @@
     byId('cloud-delete').disabled = !signedIn;
   };
 
+  // Reuse the saved cloud ID when saving an unchanged or edited loaded pack.
+  // Clear it when a different pack is generated, loaded locally, or the user signs out.
+  let currentCloudId = null;
   function currentPack() {
     const outputs = {};
     ['hook', 'script', 'caption', 'cta', 'hashtags'].forEach((key) => {
@@ -62,6 +65,7 @@
     });
     if (!outputs.hook || !outputs.script) return null;
     return {
+      cloudId: currentCloudId || undefined,
       topic: byId('topic')?.value.trim() || '',
       platform: byId('platform')?.value || '',
       tone: byId('tone')?.value || '',
@@ -110,6 +114,7 @@
 
   byId('cloud-signin').addEventListener('click', () => run(async () => {
     const result = await cloud.signIn(email(), password());
+    currentCloudId = null;
     setSignedIn(result.user);
     await refresh();
   }));
@@ -117,6 +122,7 @@
   byId('cloud-signout').addEventListener('click', () => run(async () => {
     await cloud.signOut();
     cloudPacks = [];
+    currentCloudId = null;
     renderPacks();
     setSignedIn(null);
     status('Signed out. Your local content library is still available.');
@@ -127,13 +133,16 @@
   byId('cloud-save').addEventListener('click', () => run(async () => {
     const pack = currentPack();
     if (!pack) throw new Error('Generate or load a content pack before saving it to the cloud.');
-    await cloud.savePack(pack);
+    const saved = await cloud.savePack(pack);
+    currentCloudId = saved.id;
     await refresh();
+    status('Content pack saved to your cloud library.');
   }));
 
   byId('cloud-load').addEventListener('click', () => run(async () => {
     const pack = cloudPacks.find((item) => item.cloudId === byId('cloud-packs').value);
     if (!pack) throw new Error('Choose a cloud pack first.');
+    currentCloudId = pack.cloudId;
     byId('topic').value = pack.topic;
     byId('platform').value = pack.platform;
     byId('tone').value = pack.tone;
@@ -152,8 +161,15 @@
     if (!id) throw new Error('Choose a cloud pack first.');
     if (!window.confirm('Delete this cloud content pack? This cannot be undone.')) return;
     await cloud.deletePack(id);
+    if (currentCloudId === id) currentCloudId = null;
     await refresh();
   }));
+
+  // A newly generated pack must not overwrite the previously loaded cloud record.
+  ['generate', 'regenerate', 'generate-ai'].forEach((id) => {
+    byId(id)?.addEventListener('click', () => { currentCloudId = null; });
+  });
+  byId('load-pack')?.addEventListener('click', () => { currentCloudId = null; });
 
   cloud.currentUser().then((user) => {
     setSignedIn(user);
