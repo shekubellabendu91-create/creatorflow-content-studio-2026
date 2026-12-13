@@ -7,6 +7,10 @@ A user enters a topic and selects a platform and tone. The tool creates a conten
 
 Supported formats: TikTok, Instagram Reels, YouTube Shorts and Facebook Reels.
 
+## Customer service offer
+
+Bella Digital Hub also offers a separate done-for-you short-form content pack service from **US$5**. A pack can include a hook, short script, caption, call to action and hashtags for a selected platform. This is a manual service request, not an in-product subscription or automated checkout; scope, payment method and delivery are confirmed directly before work begins. Service revenue must be tracked separately from CreatorFlow software revenue.
+
 ## Full acquisition
 - **Complete acquisition asking price: US$10,000.** This is the seller's asking price, not an independent valuation or a guarantee of sale.
 - A complete transfer of the agreed intellectual-property rights and source-code ownership is subject to due diligence, a signed purchase agreement, agreed delivery terms and cleared payment.
