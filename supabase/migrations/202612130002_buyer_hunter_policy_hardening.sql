@@ -1,0 +1,11 @@
+alter table public.bh_prospects add column if not exists relevant_product text not null default '';
+drop policy if exists owner_all on public.bh_sources;
+create policy owner_all on public.bh_sources for all to authenticated using ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid()))) with check ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid())));
+drop policy if exists owner_all on public.bh_outreach_drafts;
+create policy owner_all on public.bh_outreach_drafts for all to authenticated using ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid()))) with check ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid())));
+drop policy if exists owner_all on public.bh_outreach_events;
+create policy owner_all on public.bh_outreach_events for all to authenticated using ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid()))) with check ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid())));
+drop policy if exists owner_all on public.bh_followups;
+create policy owner_all on public.bh_followups for all to authenticated using ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid()))) with check ((select auth.uid()) = owner_id and exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid())));
+drop policy if exists owner_all on public.bh_sales;
+create policy owner_all on public.bh_sales for all to authenticated using ((select auth.uid()) = owner_id and (prospect_id is null or exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid())))) with check ((select auth.uid()) = owner_id and (prospect_id is null or exists (select 1 from public.bh_prospects p where p.id = prospect_id and p.owner_id = (select auth.uid()))));
