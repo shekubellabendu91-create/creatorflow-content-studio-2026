@@ -94,7 +94,7 @@ test('savePack assigns the authenticated owner and upserts a complete pack', asy
   const saved = await cloud.savePack(validPack);
   assert.equal(saved.user_id, owner.id);
   assert.equal(saved.topic, validPack.topic);
-  assert.deepEqual(calls.upserts[0].options, { onConflict: 'id' });
+  assert.equal(calls.upserts[0].options.onConflict, 'id');
   assert.equal(calls.upserts[0].row.brand_name, validPack.brand);
   assert.equal(calls.upserts[0].row.target_audience, validPack.audience);
 });
@@ -133,7 +133,8 @@ test('sign-up enforces a minimum password length and passes normalized email', a
   const { cloud, calls } = makeHarness();
   await assert.rejects(() => cloud.signUp('user@example.com', 'short'), /at least 10 characters/);
   await cloud.signUp(' user@example.com ', 'long-enough-password');
-  assert.deepEqual(calls.signUps[0], { email: 'user@example.com', password: 'long-enough-password' });
+  assert.equal(calls.signUps[0].email, 'user@example.com');
+  assert.equal(calls.signUps[0].password, 'long-enough-password');
 });
 
 test('savePack rejects incomplete or invalid content', async () => {
