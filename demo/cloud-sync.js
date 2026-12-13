@@ -50,10 +50,13 @@
     }
   }
 
+  // A visitor without a saved session is a normal signed-out state.
+  // getUser() returns AuthSessionMissingError in that case, so use getSession()
+  // to read the persisted session and return null when none exists.
   async function currentUser() {
-    const { data, error } = await getClient().auth.getUser();
+    const { data, error } = await getClient().auth.getSession();
     if (error) throw error;
-    return data.user || null;
+    return data.session?.user || null;
   }
 
   async function signUp(email, password) {
