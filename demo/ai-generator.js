@@ -67,6 +67,7 @@
       const data = await result.json().catch(() => ({}));
       if (!result.ok) throw new Error(data.error || 'The AI service is temporarily unavailable.');
       const pack = validatePack(data.pack);
+      window.dispatchEvent(new CustomEvent('creatorflow:content-generated', { detail: { topic: cleanTopic.slice(0, 200), platform: platform.value, tone: tone.value, content: pack, source: 'ai' } }));
       // Validate every field before replacing the currently visible pack.
       ['hook', 'script', 'caption', 'cta', 'hashtags'].forEach((id) => {
         byId(id).textContent = pack[id];
