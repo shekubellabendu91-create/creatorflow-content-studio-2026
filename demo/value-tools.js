@@ -133,6 +133,7 @@
     ids.forEach((id) => { byId(id).textContent = pack.outputs?.[id] || ''; });
     results.hidden = false;
     if (regenerate) regenerate.hidden = false;
+    window.dispatchEvent(new CustomEvent('creatorflow:content-generated', { detail: { topic: pack.topic || '', platform: platform.value, tone: tone.value, content: pack.outputs, source: 'local-library' } }));
     const count = byId('character-count');
     if (count) count.textContent = `${topic.value.length}/200 characters`;
     status('Saved content pack loaded. You can edit the brief and generate another version.');
