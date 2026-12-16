@@ -153,6 +153,7 @@
     });
     byId('results').hidden = false;
     if (byId('regenerate')) byId('regenerate').hidden = false;
+    window.dispatchEvent(new CustomEvent('creatorflow:content-generated', { detail: { topic: pack.topic, platform: pack.platform, tone: pack.tone, content: pack.outputs, source: 'cloud-library' } }));
     status('Cloud content pack loaded.');
   }));
 
