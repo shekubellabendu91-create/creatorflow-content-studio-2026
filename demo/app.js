@@ -19,6 +19,10 @@
   const characterCount = document.getElementById('character-count');
   const outputIds = ['hook', 'script', 'caption', 'cta', 'hashtags'];
   let variantIndex = 0;
+  let currentContent = null;
+  let currentTopic = '';
+  const downloadJsonButton = document.getElementById('download-json');
+  const downloadCsvButton = document.getElementById('download-csv');
 
   if (!topicInput || !platformInput || !toneInput || !generateButton || !errorEl || !resultsEl) return;
 
@@ -39,6 +43,10 @@
 
     try {
       const content = buildContent(topic, platformInput.value, toneInput.value, variantIndex);
+      currentContent = content;
+      currentTopic = topic;
+      if (downloadJsonButton) downloadJsonButton.disabled = false;
+      if (downloadCsvButton) downloadCsvButton.disabled = false;
       outputIds.forEach((id) => {
         const output = document.getElementById(id);
         if (output) output.textContent = content[id];
@@ -90,6 +98,55 @@
     } catch {
       errorEl.textContent = 'Copy failed. Please select and copy the text manually.';
     }
+  }
+
+  function downloadFile(filename, contents, mimeType) {
+    const blob = new Blob([contents], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function getExportRecord() {
+    if (!currentContent) return null;
+    return {
+      product: 'CreatorFlow Studio',
+      topic: currentTopic,
+      platform: platformInput.value,
+      tone: toneInput.value,
+      generatedAt: new Date().toISOString(),
+      hook: currentContent.hook,
+      script: currentContent.script,
+      caption: currentContent.caption,
+      cta: currentContent.cta,
+      hashtags: currentContent.hashtags
+    };
+  }
+
+  function csvCell(value) {
+    return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+  }
+
+  if (downloadJsonButton) {
+    downloadJsonButton.addEventListener('click', () => {
+      const record = getExportRecord();
+      if (!record) return;
+      downloadFile('creatorflow-content-pack.json', JSON.stringify(record, null, 2), 'application/json;charset=utf-8');
+    });
+  }
+
+  if (downloadCsvButton) {
+    downloadCsvButton.addEventListener('click', () => {
+      const record = getExportRecord();
+      if (!record) return;
+      const csv = ['field,value', ...Object.entries(record).map(([key, value]) => csvCell(key) + ',' + csvCell(value))].join('\\r\\n');
+      downloadFile('creatorflow-content-pack.csv', csv, 'text/csv;charset=utf-8');
+    });
   }
 
   generateButton.addEventListener('click', generate);
