@@ -45,6 +45,7 @@
       const content = buildContent(topic, platformInput.value, toneInput.value, variantIndex);
       currentContent = content;
       currentTopic = topic;
+      window.dispatchEvent(new CustomEvent('creatorflow:content-generated', { detail: { topic, platform: platformInput.value, tone: toneInput.value, content, source: 'template' } }));
       if (downloadJsonButton) downloadJsonButton.disabled = false;
       if (downloadCsvButton) downloadCsvButton.disabled = false;
       outputIds.forEach((id) => {
@@ -148,6 +149,18 @@
       downloadFile('creatorflow-content-pack.csv', csv, 'text/csv;charset=utf-8');
     });
   }
+
+  window.addEventListener('creatorflow:content-generated', (event) => {
+    const detail = event.detail || {};
+    const content = detail.content;
+    if (!content || outputIds.some((id) => typeof content[id] !== 'string' || !content[id].trim())) return;
+    currentContent = content;
+    currentTopic = cleanTopic(detail.topic || topicInput.value);
+    if (detail.platform) platformInput.value = detail.platform;
+    if (detail.tone) toneInput.value = detail.tone;
+    if (downloadJsonButton) downloadJsonButton.disabled = false;
+    if (downloadCsvButton) downloadCsvButton.disabled = false;
+  });
 
   generateButton.addEventListener('click', generate);
   if (regenerateButton) regenerateButton.addEventListener('click', generate);
