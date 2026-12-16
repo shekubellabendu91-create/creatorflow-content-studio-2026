@@ -144,7 +144,7 @@
     downloadCsvButton.addEventListener('click', () => {
       const record = getExportRecord();
       if (!record) return;
-      const csv = ['field,value', ...Object.entries(record).map(([key, value]) => csvCell(key) + ',' + csvCell(value))].join('\\r\\n');
+      const csv = ['field,value', ...Object.entries(record).map(([key, value]) => csvCell(key) + ',' + csvCell(value))].join('\r\n');
       downloadFile('creatorflow-content-pack.csv', csv, 'text/csv;charset=utf-8');
     });
   }
