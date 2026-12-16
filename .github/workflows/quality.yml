@@ -26,3 +26,12 @@ jobs:
           done
       - name: Run automated tests
         run: npm test
+      - name: Smoke test the deployed AI Worker without invoking the model
+        run: |
+          origin='https://shekubellabendu91-create.github.io'
+          preflight_status="$(curl -sS -o /tmp/creatorflow-preflight.txt -D /tmp/creatorflow-preflight-headers.txt -w '%{http_code}' -X OPTIONS 'https://creatorflow-ai.shekubellabendu91.workers.dev' -H "Origin: $origin" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: Content-Type')"
+          test "$preflight_status" = '204'
+          grep -qi "access-control-allow-origin: $origin" /tmp/creatorflow-preflight-headers.txt
+          invalid_status="$(curl -sS -o /tmp/creatorflow-invalid.json -w '%{http_code}' -X POST 'https://creatorflow-ai.shekubellabendu91.workers.dev' -H "Origin: $origin" -H 'Content-Type: application/json' --data '{')"
+          test "$invalid_status" = '400'
+          grep -q 'Send valid JSON' /tmp/creatorflow-invalid.json
