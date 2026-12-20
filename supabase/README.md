@@ -61,3 +61,10 @@ The initial Supabase issue checks were clean, but this is not a substitute for e
 ## Not included yet
 
 Billing, webhook reconciliation, subscription entitlements, rate limiting, abuse controls, audit logs, backup/restore drills, operational monitoring and customer support workflows are separate stages. Do not represent these as implemented.
+
+
+## Revenue ledger (new, migration pending)
+
+The branch `feature/revenue-demo-and-tracking` adds `public.revenue_transactions` via migration `202612200001_create_revenue_ledger.sql`. It is owner-scoped with RLS. Browser-created records are restricted to `self_reported` and `manual`; users cannot promote their own rows to `provider_verified`. The UI has a separate synthetic demo dataset and an authenticated live ledger. Sample rows never enter the database.
+
+**Important:** the migration must be applied and tested before the live ledger works. This is revenue recordkeeping, not payment processing. Checkout, provider webhook signature verification, idempotent event handling, refunds and subscription entitlements are not implemented. PayBox is the preferred provider to evaluate, but no PayBox API integration or payment credentials have been configured. Do not report manual entries as independently verified revenue.
