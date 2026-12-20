@@ -19,7 +19,7 @@
   let mode = 'demo';
   let liveRows = [];
 
-  const money = (minor, currency) => new Intl.NumberFormat('en-US', { style:'currency', currency:currency || 'USD' }).format((Number(minor) || 0) / 100);
+  const money = (minor, currency) => new Intl.NumberFormat('en-US', { style:'currency', currency:currency || 'USD' }).format((Number(minor) || 0) / 100);\n  const moneyByCurrency = (rows) => { const sums = {}; rows.forEach(r => { const c = r.currency || 'USD'; sums[c] = (sums[c] || 0) + (r.transaction_type === 'refund' ? -1 : 1) * Number(r.amount_minor || 0); }); return Object.entries(sums).map(([c,v]) => money(v,c)).join(' · ') || money(0,'USD'); };
   const date = (value) => new Date(value).toLocaleDateString();
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function render(rows) {
