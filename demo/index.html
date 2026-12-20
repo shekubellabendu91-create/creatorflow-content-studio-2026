@@ -47,6 +47,17 @@
       <div class="result-card"><div class="result-head"><h3>Call to action</h3><button type="button" data-copy="cta">Copy</button></div><p id="cta"></p></div>
       <div class="result-card"><div class="result-head"><h3>Hashtags</h3><button type="button" data-copy="hashtags">Copy</button></div><p id="hashtags"></p></div>
     </section>
+    <section id="revenue-dashboard" class="revenue-section" aria-labelledby="revenue-title">
+      <div class="revenue-head"><div><p class="eyebrow small">OWNER WORKSPACE</p><h2 id="revenue-title">Revenue & payments</h2></div><div class="revenue-controls"><button id="revenue-demo-mode" type="button" aria-pressed="true">Demo mode</button><button id="revenue-live-mode" type="button" aria-pressed="false">Live ledger</button></div></div>
+      <p id="revenue-mode-label" class="pill">DEMO DATA — NOT REAL SALES</p>
+      <div class="revenue-metrics"><div class="revenue-metric"><span>Paid sales recorded</span><strong id="revenue-total">$0.00</strong></div><div class="revenue-metric"><span>Paid transaction count</span><strong id="revenue-count">0</strong></div><div class="revenue-metric"><span>Pending amount</span><strong id="revenue-pending">$0.00</strong></div><div class="revenue-metric"><span>Provider-verified sales</span><strong id="revenue-verified">$0.00</strong></div></div>
+      <p id="revenue-notice" class="revenue-notice" aria-live="polite">Demo sample data is synthetic and not real revenue.</p>
+      <div class="revenue-table-wrap"><table class="revenue-table"><thead><tr><th>Product</th><th>Amount</th><th>Status</th><th>Verification</th><th>Source</th><th>Date</th></tr></thead><tbody id="revenue-transactions"></tbody></table></div>
+      <form id="revenue-entry-form" class="revenue-entry" hidden>
+        <label>Product / service<input id="revenue-product" required maxlength="120" value="CreatorFlow Starter Pack"></label><label>Amount<input id="revenue-amount" required type="number" min="0.01" step="0.01" placeholder="5.00"></label><label>Currency<select id="revenue-currency"><option value="USD">USD</option><option value="SLE">SLE</option></select></label><label>Payment status<select id="revenue-status"><option value="pending">Pending</option><option value="paid">Paid (self-reported)</option></select></label><label>Customer email (optional)<input id="revenue-customer" type="email" maxlength="254"></label><label>Notes / receipt reference<input id="revenue-notes" maxlength="500"></label><button type="submit">Record transaction</button>
+      </form>
+      <p class="revenue-disclaimer">Demo records are fictional. Live manual entries are self-reported and are not proof of payment. Provider-verified revenue requires a secure server-side payment webhook. This dashboard does not yet accept payments or activate checkout.</p>
+    </section>
     <section id="features" class="feature-section">
       <div class="section-heading centered"><p class="eyebrow small">WHY CREATORFLOW</p><h2>Less time formatting. More time creating.</h2></div>
       <div class="feature-grid">
@@ -71,5 +82,6 @@
   <script src="supabase-config.js"></script>
   <script src="cloud-sync.js"></script>
   <script src="cloud-library.js"></script>
+  <script src="revenue-dashboard.js"></script>
 </body>
 </html>
